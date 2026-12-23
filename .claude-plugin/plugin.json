@@ -1,0 +1,8 @@
+{
+  "name": "creatorskills-lite",
+  "description": "Quick Cut: tighten the pauses in a talking video and add captions, on your own machine",
+  "version": "1.0.0",
+  "author": { "name": "CreatorSkills" },
+  "homepage": "https://creatorskills.dev/",
+  "license": "MIT"
+}
