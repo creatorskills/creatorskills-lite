@@ -1,0 +1,77 @@
+{
+  "name": "veo",
+  "kind": "http",
+  "model": "veo-3.1-generate-001",
+  "capabilities": {
+    "i2v": true,
+    "flf": false,
+    "durations": [
+      4,
+      6,
+      8
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "seed": true,
+    "audio": true
+  },
+  "price": {
+    "unit": "second",
+    "currency": "USD",
+    "rate": null
+  },
+  "base_url": "https://us-central1-aiplatform.googleapis.com",
+  "auth": {
+    "env": "GOOGLE_ACCESS_TOKEN",
+    "header": "Authorization",
+    "format": "Bearer {}"
+  },
+  "frame_format": "base64",
+  "submit": {
+    "method": "POST",
+    "path": "/v1/projects/{project}/locations/us-central1/publishers/google/models/{model}:predictLongRunning",
+    "body": {
+      "instances": [
+        {
+          "prompt": "$prompt",
+          "image": {
+            "bytesBase64Encoded": "$first_frame",
+            "mimeType": "image/jpeg"
+          }
+        }
+      ],
+      "parameters": {
+        "durationSeconds": "$seconds",
+        "resolution": "$resolution",
+        "sampleCount": 1,
+        "aspectRatio": "$aspect",
+        "generateAudio": "$audio",
+        "negativePrompt": "$negative",
+        "seed": "$seed"
+      }
+    },
+    "extract": "name"
+  },
+  "poll": {
+    "method": "POST",
+    "path": "/v1/projects/{project}/locations/us-central1/publishers/google/models/{model}:fetchPredictOperation",
+    "body": {
+      "operationName": "$id"
+    }
+  },
+  "states": {
+    "path": "done",
+    "pending": [
+      false
+    ],
+    "success": [
+      true
+    ],
+    "failure": [
+      "error"
+    ]
+  },
+  "result_type": "base64",
+  "result_path": "response.videos.0.bytesBase64Encoded"
+}

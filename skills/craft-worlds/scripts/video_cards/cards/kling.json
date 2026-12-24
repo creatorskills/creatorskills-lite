@@ -1,0 +1,73 @@
+{
+  "name": "kling",
+  "kind": "http",
+  "model": "kling-v2-6",
+  "capabilities": {
+    "i2v": true,
+    "flf": false,
+    "durations": [
+      5,
+      10
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "seed": false,
+    "audio": false
+  },
+  "price": {
+    "unit": "second",
+    "currency": "USD",
+    "rate": null
+  },
+  "base_url": "https://api-singapore.klingai.com",
+  "media_hosts": [
+    "v1.klingai.com",
+    "v2.klingai.com"
+  ],
+  "auth": {
+    "env": "KLING_ACCESS_KEY",
+    "header": "Authorization",
+    "format": "Bearer {}",
+    "sign": "jwt-hs256",
+    "secret_env": "KLING_SECRET_KEY"
+  },
+  "frame_format": "base64",
+  "submit": {
+    "method": "POST",
+    "path": "/v1/videos/image2video",
+    "body": {
+      "model_name": "$model",
+      "mode": "pro",
+      "image": "$first_frame",
+      "prompt": "$prompt",
+      "negative_prompt": "$negative",
+      "duration": "$seconds_text",
+      "sound": "off"
+    },
+    "extract": "data.task_id"
+  },
+  "poll": {
+    "method": "GET",
+    "path": "/v1/videos/image2video/{id}"
+  },
+  "states": {
+    "path": "data.task_status",
+    "success": [
+      "succeed",
+      "succeeded"
+    ],
+    "pending": [
+      "submitted",
+      "processing"
+    ],
+    "failure": [
+      "failed",
+      "canceled",
+      "cancelled",
+      "expired"
+    ]
+  },
+  "result_type": "url",
+  "result_path": "data.task_result.videos.0.url"
+}

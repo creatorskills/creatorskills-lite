@@ -1,0 +1,4 @@
+interface:
+  display_name: "Craft Worlds"
+  short_description: "Direct a character through changing craft materials"
+  default_prompt: "Use $craft-worlds: check model setup first, then storyboard an original craft loop and quote a single trial before rendering."

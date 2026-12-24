@@ -1,0 +1,71 @@
+{
+  "name": "minimax-hailuo-23-cn",
+  "kind": "http",
+  "model": "MiniMax-Hailuo-2.3",
+  "capabilities": {
+    "i2v": true,
+    "flf": false,
+    "durations": [
+      6
+    ],
+    "resolutions": [
+      "768P"
+    ],
+    "seed": false,
+    "audio": false
+  },
+  "price": {
+    "unit": "clip",
+    "currency": "CNY",
+    "rate": null
+  },
+  "base_url": "https://api.minimaxi.com",
+  "media_hosts": [
+    "mediares.cdn.minimax.cn"
+  ],
+  "auth": {
+    "env": "MINIMAX_CN_API_KEY",
+    "header": "Authorization",
+    "format": "Bearer {}"
+  },
+  "frame_format": "data_uri",
+  "submit": {
+    "method": "POST",
+    "path": "/v1/video_generation",
+    "body": {
+      "model": "$model",
+      "prompt": "$guide",
+      "first_frame_image": "$first_frame",
+      "duration": "$seconds",
+      "resolution": "$resolution"
+    },
+    "extract": "task_id"
+  },
+  "poll": {
+    "method": "GET",
+    "path": "/v1/query/video_generation",
+    "id_query": "task_id"
+  },
+  "states": {
+    "path": "status",
+    "success": [
+      "Success"
+    ],
+    "pending": [
+      "Preparing",
+      "Queueing",
+      "Processing"
+    ],
+    "failure": [
+      "Fail"
+    ]
+  },
+  "result_type": "url",
+  "result_path": "file.download_url",
+  "result": {
+    "method": "GET",
+    "path": "/v1/files/retrieve",
+    "id_from_poll": "file_id",
+    "id_query": "file_id"
+  }
+}

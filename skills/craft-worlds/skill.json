@@ -1,0 +1,210 @@
+{
+  "slug": "craft-worlds",
+  "name": "Craft Worlds",
+  "origin": "original",
+  "version": "2026.12.25",
+  "renderer": "ffmpeg",
+  "entry": "scripts/craft.py",
+  "formats": [
+    "16:9",
+    "9:16"
+  ],
+  "duration_range": [
+    6,
+    128
+  ],
+  "worlds": {
+    "min": 2,
+    "max": 16,
+    "seconds": [
+      3,
+      7
+    ],
+    "regions": [
+      "Japan",
+      "Korea",
+      "Southeast Asia"
+    ]
+  },
+  "source_guide": "references/traditions.md",
+  "images": [
+    "host",
+    "flux",
+    "gpt",
+    "banana",
+    "seedream"
+  ],
+  "video": [
+    "host",
+    "wan",
+    "fal-kling",
+    "fal-seedance",
+    "fal-wan",
+    "fal-hailuo",
+    "fal-veo",
+    "ark",
+    "kling",
+    "veo",
+    "gemini",
+    "runway"
+  ],
+  "video_selection": [
+    "brief.video",
+    "CRAFT_WORLDS_VIDEO",
+    "setup route",
+    "local Wan only when a GPU and weights are present"
+  ],
+  "guided_transition": "separate_clip_from_reviewed_endpoints",
+  "first_last": [
+    "fal-kling",
+    "fal-seedance",
+    "ark"
+  ],
+  "external_services": [
+    "Optional, chosen by the user in setup: OpenAI, Google, Ark, fal.ai, Kling, Runway, MiniMax"
+  ],
+  "approval": [
+    "master",
+    "trial-keys",
+    "trial",
+    "batch-keys",
+    "batch",
+    "bridges"
+  ],
+  "qa": {
+    "review_mode": "every_frame",
+    "report": "qa.json",
+    "checks": [
+      "species",
+      "anchor",
+      "no_reference_residue",
+      "material",
+      "no_intrusions",
+      "transition",
+      "culture_fit",
+      "motion_cycle",
+      "physical_transition",
+      "loop_closure"
+    ]
+  },
+  "audio": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "music": [
+      "auto",
+      "cues",
+      "off",
+      "file"
+    ],
+    "scores": {
+      "Japan": "koto, shakuhachi, taiko, suzu; miyako-bushi",
+      "Korea": "gayageum, daegeum, janggu, jing; pyeongjo",
+      "Southeast Asia": "bronze bars, gongs, bamboo flute; near slendro"
+    },
+    "synthesis": "NumPy, no samples",
+    "loudness_lufs": -15,
+    "true_peak_dbfs_max": -1,
+    "beats_bpm": 120
+  },
+  "provider_cards": {
+    "entry": "scripts/provider.py",
+    "schema": "scripts/video_cards/schema.json",
+    "guide": "scripts/video_cards/README.md",
+    "selector": "card:NAME",
+    "presets": [
+      "ark-seedance",
+      "fal",
+      "gemini-omni",
+      "kling",
+      "minimax-h3-cn",
+      "minimax-h3-global",
+      "minimax-hailuo-23-cn",
+      "runway",
+      "veo",
+      "wan"
+    ]
+  },
+  "image_selection": [
+    "brief.image",
+    "setup route",
+    "local FLUX only when a GPU and weights are present"
+  ],
+  "setup": {
+    "entry": "scripts/provider.py setup",
+    "routes": [
+      "host",
+      "key",
+      "local"
+    ],
+    "state": "~/.creatorskills/routes.json",
+    "steps": [
+      "status",
+      "choose",
+      "check",
+      "trial"
+    ],
+    "paid_choice": "user only",
+    "keys": "environment variables only"
+  },
+  "rework": {
+    "automatic_checks": [
+      "length",
+      "motion",
+      "held_frames",
+      "jump",
+      "mark"
+    ],
+    "retakes_per_job": 2,
+    "range": [
+      0,
+      5
+    ],
+    "on_limit": "stop with the failed measurement and options",
+    "quote": [
+      "estimate",
+      "worst_case",
+      "worst_case_project"
+    ]
+  },
+  "edit": {
+    "timing": [
+      "measured",
+      "beats"
+    ],
+    "seams": [
+      "trim",
+      "bridge",
+      "ramp",
+      "flag"
+    ],
+    "loop": "closest frame to the first",
+    "portrait": [
+      "follow",
+      "fit",
+      "crop"
+    ],
+    "report": "edit.json",
+    "guide": "references/edit.md",
+    "pace": "a slow opening of a world is brought up to its settled pace"
+  },
+  "requires": {
+    "python": "3.11",
+    "packages": [
+      {"import": "PIL", "pip": "pillow"},
+      {"import": "numpy", "pip": "numpy"},
+      {"import": "cv2", "pip": "opencv-python-headless>=4,<5"},
+      {"import": "jsonschema", "pip": "jsonschema"},
+      {"import": "torch", "pip": "torch", "optional": true, "for": "local Wan video on your own NVIDIA GPU"},
+      {"import": "diffusers", "pip": "diffusers", "optional": true, "for": "local Wan video on your own NVIDIA GPU"}
+    ],
+    "ffmpeg": true,
+    "ffprobe": true,
+    "services": [
+      {"id": "image", "label": "Image model service", "for": "the master picture and the keyframes", "guide": "references/engines.md", "options": [{"name": "OpenAI", "env": ["OPENAI_API_KEY"]}, {"name": "Gemini API", "env": ["GEMINI_API_KEY"]}, {"name": "Volcengine Ark", "env": ["ARK_API_KEY"]}, {"name": "local FLUX on your own NVIDIA GPU", "env": ["FLUX_MODEL_DIR"]}]},
+      {"id": "video", "label": "Video model service", "for": "turning each keyframe into a moving shot", "guide": "references/engines.md", "options": [{"name": "fal.ai", "env": ["FAL_KEY"]}, {"name": "Volcengine Ark", "env": ["ARK_API_KEY"]}, {"name": "Kling", "env": ["KLING_ACCESS_KEY", "KLING_SECRET_KEY"]}, {"name": "Gemini API", "env": ["GEMINI_API_KEY"]}, {"name": "Runway", "env": ["RUNWAYML_API_SECRET"]}, {"name": "Google Vertex AI", "env": ["GOOGLE_CLOUD_PROJECT", "GOOGLE_ACCESS_TOKEN"]}, {"name": "local Wan on your own NVIDIA GPU", "env": ["WAN_MODEL_DIR"]}]}
+    ],
+    "first_run": {
+      "note": "This skill has no offline example: every film is made from pictures and clips that the user's own image model and video model generate. Once setup says Ready, go straight to \"Step 0: set up the models first\" below and choose the models with the user. The plan that follows is free. Every paid step is quoted and waits for the user's consent."
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "minimax-h3-global",
+  "kind": "http",
+  "model": "MiniMax-H3",
+  "capabilities": {
+    "i2v": true,
+    "flf": true,
+    "durations": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "resolutions": [
+      "480P",
+      "768P",
+      "2K"
+    ],
+    "seed": false,
+    "audio": true
+  },
+  "price": {
+    "unit": "second",
+    "currency": "USD",
+    "rate": null
+  },
+  "base_url": "https://api.minimax.io",
+  "media_hosts": [
+    "cdn.hailuoai.com",
+    "video-product.cdn.minimax.io"
+  ],
+  "auth": {
+    "env": "MINIMAX_API_KEY",
+    "header": "Authorization",
+    "format": "Bearer {}"
+  },
+  "frame_format": "data_uri",
+  "submit": {
+    "method": "POST",
+    "path": "/v2/video_generation",
+    "body": {
+      "model": "$model",
+      "content": [
+        {
+          "type": "text",
+          "text": "$guide"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "$first_frame"
+          },
+          "role": "first_frame"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "$last_frame"
+          },
+          "role": "last_frame",
+          "$when": "last_frame"
+        }
+      ],
+      "resolution": "$resolution",
+      "duration": "$seconds",
+      "generate_audio": "$audio"
+    },
+    "extract": "task_id"
+  },
+  "poll": {
+    "method": "GET",
+    "path": "/v2/query/video_generation/{id}"
+  },
+  "states": {
+    "path": "task.status",
+    "success": [
+      "succeeded"
+    ],
+    "pending": [
+      "queued",
+      "running"
+    ],
+    "failure": [
+      "failed",
+      "cancelled"
+    ]
+  },
+  "result_type": "url",
+  "result_path": "task.content.url"
+}

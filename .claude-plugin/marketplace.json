@@ -1,12 +1,12 @@
 {
   "name": "creatorskills-lite",
-  "description": "Free video editing skills from CreatorSkills",
+  "description": "Free video skills from CreatorSkills",
   "owner": { "name": "CreatorSkills" },
   "plugins": [
     {
       "name": "creatorskills-lite",
       "source": "./",
-      "description": "Quick Cut: tighten the pauses in a talking video and add captions, on your own machine"
+      "description": "Quick Cut tightens the pauses in a talking video. Craft Worlds directs a looping film with your own image and video models."
     }
   ]
 }

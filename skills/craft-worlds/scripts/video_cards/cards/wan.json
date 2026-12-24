@@ -1,0 +1,27 @@
+{
+  "name": "wan",
+  "kind": "wan",
+  "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "capabilities": {
+    "i2v": true,
+    "flf": false,
+    "durations": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "resolutions": [
+      "704p"
+    ],
+    "seed": true,
+    "audio": false
+  },
+  "price": {
+    "unit": "second",
+    "currency": "USD",
+    "rate": 0
+  }
+}

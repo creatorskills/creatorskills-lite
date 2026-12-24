@@ -1,0 +1,89 @@
+{
+  "name": "ark-seedance",
+  "kind": "http",
+  "model": "doubao-seedance-1-0-pro-250528",
+  "capabilities": {
+    "i2v": true,
+    "flf": true,
+    "durations": [
+      5,
+      10
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "seed": false,
+    "audio": false
+  },
+  "price": {
+    "unit": "second",
+    "currency": "USD",
+    "rate": null
+  },
+  "base_url": "https://ark.cn-beijing.volces.com",
+  "media_hosts": [
+    "ark-content-generation-cn-beijing.tos-cn-beijing.volces.com"
+  ],
+  "auth": {
+    "env": "ARK_API_KEY",
+    "header": "Authorization",
+    "format": "Bearer {}"
+  },
+  "frame_format": "data_uri",
+  "submit": {
+    "method": "POST",
+    "path": "/api/v3/contents/generations/tasks",
+    "body": {
+      "model": "$model",
+      "content": [
+        {
+          "type": "text",
+          "text": "$guide"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "$first_frame"
+          },
+          "role": "first_frame"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "$last_frame"
+          },
+          "role": "last_frame",
+          "$when": "last_frame"
+        }
+      ],
+      "resolution": "$resolution",
+      "duration": "$seconds",
+      "ratio": "adaptive"
+    },
+    "extract": "id"
+  },
+  "poll": {
+    "method": "GET",
+    "path": "/api/v3/contents/generations/tasks/{id}"
+  },
+  "states": {
+    "path": "status",
+    "success": [
+      "succeeded"
+    ],
+    "pending": [
+      "queued",
+      "processing",
+      "running",
+      "pending"
+    ],
+    "failure": [
+      "failed",
+      "canceled",
+      "cancelled",
+      "expired"
+    ]
+  },
+  "result_type": "url",
+  "result_path": "content.video_url"
+}

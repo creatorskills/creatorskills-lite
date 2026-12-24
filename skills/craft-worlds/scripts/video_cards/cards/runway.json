@@ -1,0 +1,70 @@
+{
+  "name": "runway",
+  "kind": "http",
+  "model": "gen4_turbo",
+  "capabilities": {
+    "i2v": true,
+    "flf": false,
+    "durations": [
+      5,
+      10
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "seed": true,
+    "audio": false
+  },
+  "price": {
+    "unit": "second",
+    "currency": "USD",
+    "rate": null
+  },
+  "base_url": "https://api.dev.runwayml.com",
+  "media_hosts": [
+    "dnznrvs05pmza.cloudfront.net"
+  ],
+  "auth": {
+    "env": "RUNWAYML_API_SECRET",
+    "header": "Authorization",
+    "format": "Bearer {}"
+  },
+  "frame_format": "data_uri",
+  "submit": {
+    "method": "POST",
+    "path": "/v1/image_to_video",
+    "body": {
+      "model": "$model",
+      "promptImage": "$first_frame",
+      "promptText": "$guide",
+      "duration": "$seconds",
+      "seed": "$seed",
+      "ratio": "$ratio"
+    },
+    "extract": "id"
+  },
+  "poll": {
+    "method": "GET",
+    "path": "/v1/tasks/{id}"
+  },
+  "states": {
+    "path": "status",
+    "success": [
+      "SUCCEEDED"
+    ],
+    "pending": [
+      "PENDING",
+      "THROTTLED",
+      "RUNNING"
+    ],
+    "failure": [
+      "FAILED",
+      "CANCELLED"
+    ]
+  },
+  "result_type": "url",
+  "result_path": "output.0",
+  "headers": {
+    "X-Runway-Version": "2024-11-06"
+  }
+}

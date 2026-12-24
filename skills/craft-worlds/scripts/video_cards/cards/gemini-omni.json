@@ -1,0 +1,63 @@
+{
+  "name": "gemini-omni",
+  "kind": "http",
+  "mode": "sync",
+  "model": "models/gemini-omni-1.2-flash",
+  "capabilities": {
+    "i2v": true,
+    "flf": false,
+    "durations": [
+      4
+    ],
+    "resolutions": [
+      "720p"
+    ],
+    "seed": false,
+    "audio": true
+  },
+  "price": {
+    "unit": "clip",
+    "currency": "USD",
+    "rate": null
+  },
+  "base_url": "https://generativelanguage.googleapis.com",
+  "auth": {
+    "env": "GEMINI_API_KEY",
+    "header": "x-goog-api-key",
+    "format": "{}"
+  },
+  "frame_format": "base64",
+  "submit": {
+    "method": "POST",
+    "path": "/v1beta/interactions",
+    "body": {
+      "model": "$model",
+      "input": [
+        {
+          "type": "image",
+          "mime_type": "image/jpeg",
+          "data": "$first_frame"
+        },
+        {
+          "type": "text",
+          "text": "$guide"
+        }
+      ]
+    }
+  },
+  "states": {
+    "path": "status",
+    "pending": [
+      "in_progress"
+    ],
+    "success": [
+      "completed"
+    ],
+    "failure": [
+      "failed",
+      "cancelled"
+    ]
+  },
+  "result_type": "base64",
+  "result_path": "steps.*.content.*.data"
+}

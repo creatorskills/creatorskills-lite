@@ -1,0 +1,73 @@
+{
+  "name": "fal",
+  "kind": "http",
+  "model": "fal-ai/kling-video/v2.6/pro/image-to-video",
+  "capabilities": {
+    "i2v": true,
+    "flf": true,
+    "durations": [
+      5,
+      10
+    ],
+    "resolutions": [
+      "1080p"
+    ],
+    "seed": false,
+    "audio": false
+  },
+  "price": {
+    "unit": "second",
+    "currency": "USD",
+    "rate": null
+  },
+  "base_url": "https://queue.fal.run",
+  "media_hosts": [
+    "v3.fal.media",
+    "v2.fal.media",
+    "fal.media"
+  ],
+  "auth": {
+    "env": "FAL_KEY",
+    "header": "Authorization",
+    "format": "Key {}"
+  },
+  "frame_format": "data_uri",
+  "submit": {
+    "method": "POST",
+    "path": "/fal-ai/kling-video/v2.6/pro/image-to-video",
+    "body": {
+      "prompt": "$prompt",
+      "negative_prompt": "$negative",
+      "start_image_url": "$first_frame",
+      "end_image_url": "$last_frame",
+      "duration": "$seconds_text",
+      "generate_audio": false
+    },
+    "extract": "request_id"
+  },
+  "poll": {
+    "method": "GET",
+    "path": "/fal-ai/kling-video/requests/{id}/status"
+  },
+  "states": {
+    "path": "status",
+    "success": [
+      "COMPLETED"
+    ],
+    "pending": [
+      "IN_QUEUE",
+      "IN_PROGRESS"
+    ],
+    "failure": [
+      "ERROR",
+      "FAILED",
+      "CANCELLED"
+    ]
+  },
+  "result_type": "url",
+  "result_path": "video.url",
+  "result": {
+    "method": "GET",
+    "path": "/fal-ai/kling-video/requests/{id}"
+  }
+}
